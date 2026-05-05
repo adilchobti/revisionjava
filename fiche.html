@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Soutenance — JAVAZIC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+ 
+  :root {
+    --bg:       #0d1117;
+    --bg2:      #161b22;
+    --bg3:      #21262d;
+    --bg4:      #30363d;
+    --border:   #30363d;
+    --text:     #e6edf3;
+    --muted:    #7d8590;
+    --blue:     #58a6ff;
+    --green:    #3fb950;
+    --yellow:   #d29922;
+    --red:      #f85149;
+    --purple:   #bc8cff;
+    --orange:   #ffa657;
+    --cyan:     #39d353;
+    --accent:   #1f6feb;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+ 
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,0.96);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 6px; padding: 8px 20px;
+    flex-wrap: wrap; backdrop-filter: blur(8px);
+  }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: 11.5px; font-weight: 500;
+    padding: 4px 10px; border-radius: 20px;
+    border: 1px solid transparent;
+    transition: all .15s;
+  }
+  nav a:hover { color: var(--text); border-color: var(--border); background: var(--bg3); }
+ 
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+ 
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1f2937 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(88,166,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero h1 { font-size: 26px; font-weight: 700; color: var(--blue); letter-spacing: -0.5px; }
+  .hero .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .hero .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; border: 1px solid;
+  }
+  .tag-blue   { background: rgba(88,166,255,.1); color: var(--blue);   border-color: rgba(88,166,255,.3); }
+  .tag-green  { background: rgba(63,185,80,.1);  color: var(--green);  border-color: rgba(63,185,80,.3);  }
+  .tag-purple { background: rgba(188,140,255,.1);color: var(--purple); border-color: rgba(188,140,255,.3);}
+  .tag-orange { background: rgba(255,166,87,.1); color: var(--orange); border-color: rgba(255,166,87,.3); }
+  .tag-red    { background: rgba(248,81,73,.1);  color: var(--red);    border-color: rgba(248,81,73,.3);  }
+  .tag-yellow { background: rgba(210,153,34,.1); color: var(--yellow); border-color: rgba(210,153,34,.3); }
+ 
+  /* ── SECTION ── */
+  section { margin-bottom: 28px; }
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; color: var(--text);
+    margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-title .icon {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .ic-blue   { background: rgba(88,166,255,.15);  }
+  .ic-green  { background: rgba(63,185,80,.15);   }
+  .ic-purple { background: rgba(188,140,255,.15); }
+  .ic-orange { background: rgba(255,166,87,.15);  }
+  .ic-red    { background: rgba(248,81,73,.15);   }
+  .ic-yellow { background: rgba(210,153,34,.15);  }
+ 
+  /* ── GRID ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media(max-width:700px) { .grid2,.grid3 { grid-template-columns:1fr; } }
+ 
+  /* ── CARD ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .kw { color: var(--purple); }
+  .cn { color: var(--orange); }
+  .ct { color: var(--yellow); }
+ 
+  /* ── CODE BLOCK ── */
+  pre, code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+  pre {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    line-height: 1.7;
+    margin: 8px 0;
+  }
+  .k  { color: var(--purple); }  /* keyword */
+  .t  { color: var(--orange); }  /* type */
+  .m  { color: var(--blue);   }  /* method */
+  .s  { color: var(--green);  }  /* string */
+  .c  { color: var(--muted);  font-style: italic; }  /* comment */
+  .n  { color: var(--text);   }  /* name */
+  .nb { color: var(--cyan);   }  /* number / bool */
+ 
+  /* ── LIST ── */
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    padding: 3px 0 3px 14px;
+    position: relative; color: var(--text); font-size: 12.5px;
+  }
+  ul.clean li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--muted); font-weight: 700;
+  }
+ 
+  /* ── EXCEPTION TABLE ── */
+  .exc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .exc-table th {
+    text-align: left; padding: 6px 10px;
+    background: var(--bg3); color: var(--muted);
+    font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; border-bottom: 1px solid var(--border);
+  }
+  .exc-table td { padding: 7px 10px; border-bottom: 1px solid var(--bg3); vertical-align: top; }
+  .exc-table tr:last-child td { border-bottom: none; }
+  .exc-table tr:hover td { background: var(--bg3); }
+ 
+  /* ── FLOW ── */
+  .flow {
+    display: flex; align-items: center; gap: 0;
+    flex-wrap: wrap; margin: 12px 0;
+  }
+  .flow-box {
+    padding: 8px 14px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace;
+    text-align: center; min-width: 80px;
+  }
+  .flow-arrow {
+    color: var(--muted); font-size: 18px; padding: 0 4px;
+    font-weight: 300;
+  }
+  .fb-view       { background: rgba(63,185,80,.15);   color: var(--green);  border: 1px solid rgba(63,185,80,.3);   }
+  .fb-controller { background: rgba(88,166,255,.15);  color: var(--blue);   border: 1px solid rgba(88,166,255,.3);  }
+  .fb-model      { background: rgba(188,140,255,.15); color: var(--purple); border: 1px solid rgba(188,140,255,.3); }
+ 
+  /* ── WARN / TIP ── */
+  .tip {
+    background: rgba(63,185,80,.08);
+    border-left: 3px solid var(--green);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin: 8px 0;
+  }
+  .warn {
+    background: rgba(248,81,73,.08);
+    border-left: 3px solid var(--red);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin: 8px 0;
+  }
+  .info {
+    background: rgba(88,166,255,.08);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin: 8px 0;
+  }
+  .tip b, .warn b, .info b { font-weight: 700; }
+ 
+  /* ── QUESTION ── */
+  .qa { margin: 8px 0; }
+  .q {
+    background: var(--bg3); border-left: 3px solid var(--yellow);
+    padding: 8px 12px; border-radius: 0 6px 0 0;
+    font-weight: 600; font-size: 12.5px; color: var(--yellow);
+  }
+  .a {
+    background: var(--bg2); border-left: 3px solid var(--border);
+    padding: 8px 12px; border-radius: 0 0 6px 6px;
+    font-size: 12.5px; color: var(--text);
+  }
+ 
+  /* ── INHERITANCE TREE ── */
+  .tree {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    line-height: 2;
+  }
+  .tree .abs { color: var(--purple); }
+  .tree .cls { color: var(--orange); }
+  .tree .int { color: var(--green);  }
+ 
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <a href="#archi">🏗 Architecture</a>
+  <a href="#classes">📦 Classes</a>
+  <a href="#exceptions">⚠️ Exceptions</a>
+  <a href="#flux">🔄 Flux MVC</a>
+  <a href="#persistance">💾 Persistance</a>
+  <a href="#poo">🧬 POO</a>
+  <a href="#jury">🎤 Questions jury</a>
+</nav>
+ 
+<div class="page">
+ 
+<!-- HERO -->
+<div class="hero">
+  <h1>🎵 Fiche Soutenance — JAVAZIC</h1>
+  <div class="sub">Tout ce que tu dois savoir avant de passer devant le jury · ING3 POO Java 2025–2026</div>
+  <div class="tags">
+    <span class="tag tag-blue">Architecture MVC</span>
+    <span class="tag tag-green">11 classes modèle</span>
+    <span class="tag tag-purple">Héritage / Polymorphisme</span>
+    <span class="tag tag-orange">Sérialisation</span>
+    <span class="tag tag-red">Gestion exceptions</span>
+    <span class="tag tag-yellow">Swing GUI</span>
+  </div>
+</div>
+ 
+ 
+<!-- ── SECTION 1 : ARCHITECTURE ── -->
+<section id="archi">
+  <div class="sec-title"><div class="icon ic-blue">🏗</div> Architecture MVC — Structure du projet</div>
+ 
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">📁 Organisation des packages</div>
+      <pre><span class="n">src/</span>
+<span class="n">├── </span><span class="t">model/</span>           <span class="c">← logique métier (aucun affichage)</span>
+<span class="n">│   ├── </span><span class="cn">Utilisateur</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Visiteur</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Abonne</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Administrateur</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Morceau</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Album</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Artiste</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Groupe</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Catalogue</span><span class="n">.java</span>
+<span class="n">│   ├── </span><span class="cn">Playlist</span><span class="n">.java</span>
+<span class="n">│   └── </span><span class="cn">HistoriqueEcoute</span><span class="n">.java</span>
+<span class="n">├── </span><span class="t">view/</span>            <span class="c">← affichage uniquement</span>
+<span class="n">│   ├── </span><span class="cn">VueConsole</span><span class="n">.java</span>
+<span class="n">│   └── </span><span class="cn">VueGraphique</span><span class="n">.java (Swing)</span>
+<span class="n">├── </span><span class="t">controller/</span>      <span class="c">← lien vue ↔ modèle</span>
+<span class="n">│   └── </span><span class="cn">Controleur</span><span class="n">.java</span>
+<span class="n">└── </span><span class="cn">Main</span><span class="n">.java         </span><span class="c">← point d'entrée</span></pre>
+    </div>
+    <div class="card">
+      <div class="card-title">⚖️ Règles MVC strictes</div>
+      <div class="tip"><b>Modèle</b> → ne connaît ni la Vue ni le Contrôleur.<br>
+      Zéro <code>System.out</code>, zéro <code>Scanner</code> dans le package model.</div>
+      <div class="info"><b>Contrôleur</b> → connaît le Modèle ET la Vue.<br>
+      Il appelle les méthodes du modèle, récupère les résultats et les passe à la vue.</div>
+      <div class="warn"><b>Vue</b> → ne connaît que le Contrôleur.<br>
+      Elle affiche et détecte les interactions utilisateur. Elle n'appelle jamais directement le modèle.</div>
+      <br>
+      <div class="flow">
+        <div class="flow-box fb-view">Vue</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box fb-controller">Ctrl</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box fb-model">Model</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box fb-controller">Ctrl</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box fb-view">Vue</div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">🌲 Hiérarchie des classes (héritage)</div>
+    <div class="tree">
+<span class="int">«interface» Serializable</span>
+      <span class="n">└── implémentée par toutes les classes du modèle</span>
+ 
+<span class="abs">«abstract» Utilisateur</span>   <span class="c">← classe mère, ne peut pas être instanciée</span>
+      <span class="n">├──</span> <span class="cls">Visiteur</span>             <span class="c">← écoutes limitées, pas de sauvegarde</span>
+      <span class="n">│     └──</span> <span class="cls">Abonne</span>         <span class="c">← hérite de Visiteur + playlists + historique</span>
+      <span class="n">└──</span> <span class="cls">Administrateur</span>       <span class="c">← gestion catalogue + comptes</span>
+ 
+<span class="cls">Artiste</span>                   <span class="c">← artiste solo</span>
+<span class="cls">Groupe</span>                    <span class="c">← agrégation d'Artiste (0..* membres)</span>
+<span class="cls">Morceau</span>                   <span class="c">← interprété par Artiste ou Groupe (0..1 chacun)</span>
+<span class="cls">Album</span>     <span class="n">*--</span> <span class="cls">Morceau</span>      <span class="c">← composition : 1 album contient 1..* morceaux</span>
+<span class="cls">Catalogue</span> <span class="n">*--</span> <span class="cls">Morceau/Album/Artiste/Groupe</span>  <span class="c">← composition centrale</span>
+<span class="cls">Abonne</span>    <span class="n">--></span> <span class="cls">Playlist</span>     <span class="c">← association : 1 abonné possède 0..* playlists</span>
+<span class="cls">Abonne</span>    <span class="n">--></span> <span class="cls">HistoriqueEcoute</span>  <span class="c">← association 1-1</span>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 2 : CLASSES ── -->
+<section id="classes">
+  <div class="sec-title"><div class="icon ic-orange">📦</div> Les classes — Ce qu'elles contiennent</div>
+ 
+  <div class="grid2">
+ 
+    <!-- Utilisateur -->
+    <div class="card">
+      <div class="card-title"><span class="kw">abstract class</span> <span class="cn">Utilisateur</span></div>
+      <ul class="clean">
+        <li><code>int id</code> — identifiant unique</li>
+        <li><code>String nom, prenom, email</code></li>
+        <li><code>String motDePasse</code> — protégé (#)</li>
+      </ul>
+      <div class="info" style="margin-top:8px">Classe <b>abstraite</b> : impossible de faire <code>new Utilisateur()</code>. On crée toujours un <code>Visiteur</code>, <code>Abonne</code> ou <code>Administrateur</code>.</div>
+    </div>
+ 
+    <!-- Visiteur -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Visiteur</span> <span class="kw">extends</span> <span class="cn">Utilisateur</span></div>
+      <ul class="clean">
+        <li><code>int nbEcoutesSession</code> — compteur remis à 0 à chaque session</li>
+        <li><code>static final int MAX_ECOUTES = 5</code></li>
+      </ul>
+      <pre><span class="k">public void</span> <span class="m">ecouterMorceau</span>(<span class="t">Morceau</span> m) {
+  <span class="k">if</span> (limiteAtteinte())
+    <span class="k">throw new</span> <span class="t">LimiteEcoutesException</span>(<span class="s">"Limite atteinte"</span>);
+  nbEcoutesSession++;
+  <span class="c">// Thread.sleep() pour simuler</span>
+}</pre>
+    </div>
+ 
+    <!-- Abonne -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Abonne</span> <span class="kw">extends</span> <span class="cn">Visiteur</span></div>
+      <ul class="clean">
+        <li><code>String statut</code> — "ACTIF" ou "SUSPENDU"</li>
+        <li><code>List&lt;Playlist&gt; playlists</code></li>
+        <li><code>HistoriqueEcoute historique</code></li>
+      </ul>
+      <div class="tip">Override de <code>ecouterMorceau()</code> : pas de limite, incrémente quand même le compteur d'écoutes du morceau (<code>morceau.incrementerEcoutes()</code>).</div>
+    </div>
+ 
+    <!-- Administrateur -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Administrateur</span> <span class="kw">extends</span> <span class="cn">Utilisateur</span></div>
+      <ul class="clean">
+        <li>Pas d'attributs supplémentaires</li>
+        <li>Référence au <code>Catalogue</code> pour le gérer</li>
+        <li>Référence à la liste des <code>Abonne</code></li>
+      </ul>
+      <div class="warn">L'admin <b>n'hérite pas</b> de Visiteur. Il ne peut pas écouter de morceaux ni créer de playlists.</div>
+    </div>
+ 
+    <!-- Morceau -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Morceau</span></div>
+      <ul class="clean">
+        <li><code>int id</code> — identifiant unique auto-incrémenté</li>
+        <li><code>String titre, genre</code></li>
+        <li><code>int duree</code> — en <b>secondes</b></li>
+        <li><code>int annee</code></li>
+        <li><code>int nbEcoutes</code> — total depuis création</li>
+        <li><code>Artiste artiste</code> — peut être null si groupe</li>
+        <li><code>Groupe groupe</code> — peut être null si artiste solo</li>
+      </ul>
+      <pre><span class="k">public</span> <span class="t">String</span> <span class="m">getDureeFormatee</span>() {
+  <span class="k">return</span> (duree/<span class="nb">60</span>) + <span class="s">":"</span>
+       + <span class="t">String</span>.<span class="m">format</span>(<span class="s">"%02d"</span>, duree%<span class="nb">60</span>);
+  <span class="c">// ex: 214s → "3:34"</span>
+}</pre>
+    </div>
+ 
+    <!-- Album -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Album</span></div>
+      <ul class="clean">
+        <li><code>int id, String titre, int annee</code></li>
+        <li><code>String type</code> — "STUDIO", "LIVE", "COMPILATION"</li>
+        <li><code>List&lt;Morceau&gt; morceaux</code> — composition (*--)</li>
+        <li><code>Artiste artiste</code> ou <code>Groupe groupe</code></li>
+      </ul>
+      <div class="info">Composition = si on supprime l'album, les morceaux <b>restent dans le catalogue</b> (ce n'est pas une vraie composition au sens strict, mais une agrégation forte).</div>
+    </div>
+ 
+    <!-- Artiste / Groupe -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Artiste</span> <span class="n">&</span> <span class="kw">class</span> <span class="cn">Groupe</span></div>
+      <ul class="clean">
+        <li><code>Artiste</code> : id, nom, biographie, List&lt;Album&gt;</li>
+        <li><code>Groupe</code> : id, nom, List&lt;Artiste&gt; membres, List&lt;Album&gt;</li>
+      </ul>
+      <div class="tip">Un <code>Artiste</code> peut appartenir à un <code>Groupe</code> (agrégation ◇). Si le groupe est dissous, l'artiste continue d'exister dans le catalogue.</div>
+    </div>
+ 
+    <!-- Catalogue -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Catalogue</span></div>
+      <ul class="clean">
+        <li><code>List&lt;Morceau&gt; morceaux</code></li>
+        <li><code>List&lt;Album&gt; albums</code></li>
+        <li><code>List&lt;Artiste&gt; artistes</code></li>
+        <li><code>List&lt;Groupe&gt; groupes</code></li>
+      </ul>
+      <pre><span class="k">public</span> <span class="t">List</span>&lt;<span class="t">Object</span>&gt; <span class="m">rechercher</span>(<span class="t">String</span> motCle) {
+  <span class="c">// cherche dans morceaux + albums</span>
+  <span class="c">// + artistes + groupes</span>
+  <span class="c">// ignore la casse : toLowerCase()</span>
+}</pre>
+      <div class="info">Le Catalogue est le <b>seul endroit</b> où sont stockés les objets. Playlists et historiques ne font que <b>référencer</b> des morceaux existants.</div>
+    </div>
+ 
+    <!-- Playlist -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">Playlist</span></div>
+      <ul class="clean">
+        <li><code>int id, String nom</code></li>
+        <li><code>List&lt;Morceau&gt; morceaux</code> — association (pas de composition)</li>
+        <li><code>Abonne proprietaire</code></li>
+        <li><code>LocalDate dateCreation</code></li>
+      </ul>
+      <div class="tip">Association et non composition : si la playlist est supprimée, les morceaux <b>ne disparaissent pas</b> du catalogue.</div>
+      <pre><span class="k">public boolean</span> <span class="m">ajouterMorceau</span>(<span class="t">Morceau</span> m) {
+  <span class="k">if</span> (morceaux.<span class="m">contains</span>(m)) <span class="k">return false</span>;
+  morceaux.<span class="m">add</span>(m); <span class="k">return true</span>;
+}</pre>
+    </div>
+ 
+    <!-- HistoriqueEcoute -->
+    <div class="card">
+      <div class="card-title"><span class="kw">class</span> <span class="cn">HistoriqueEcoute</span></div>
+      <ul class="clean">
+        <li><code>List&lt;Morceau&gt; morceaux</code> — ordre chronologique</li>
+        <li><code>List&lt;LocalDateTime&gt; dates</code> — horodatage de chaque écoute</li>
+      </ul>
+      <pre><span class="k">public void</span> <span class="m">ajouterEcoute</span>(<span class="t">Morceau</span> m) {
+  morceaux.<span class="m">add</span>(m);
+  dates.<span class="m">add</span>(<span class="t">LocalDateTime</span>.<span class="m">now</span>());
+}</pre>
+    </div>
+ 
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 3 : EXCEPTIONS ── -->
+<section id="exceptions">
+  <div class="sec-title"><div class="icon ic-red">⚠️</div> Exceptions — Ce qui peut lever quoi</div>
+ 
+  <div class="card">
+    <div class="card-title">Tableau des exceptions par méthode</div>
+    <table class="exc-table">
+      <thead>
+        <tr>
+          <th>Classe / Méthode</th>
+          <th>Exception levée</th>
+          <th>Condition déclenchante</th>
+          <th>Catchée où ?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="cn">Visiteur</code>.ecouterMorceau()</td>
+          <td><span class="tag tag-red" style="font-size:10px">LimiteEcoutesException</span></td>
+          <td>nbEcoutesSession ≥ MAX_ECOUTES (5)</td>
+          <td>Contrôleur → affiche message Vue</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Abonne</code>.creerPlaylist()</td>
+          <td><span class="tag tag-orange" style="font-size:10px">IllegalArgumentException</span></td>
+          <td>nom vide ou null</td>
+          <td>Contrôleur → saisie redemandée</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Playlist</code>.ajouterMorceau()</td>
+          <td>retourne <code>false</code> (pas d'exception)</td>
+          <td>morceau déjà présent dans la playlist</td>
+          <td>Contrôleur vérifie le boolean</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Catalogue</code>.ajouterMorceau()</td>
+          <td><span class="tag tag-orange" style="font-size:10px">IllegalArgumentException</span></td>
+          <td>morceau null ou titre déjà existant</td>
+          <td>Contrôleur → message d'erreur Vue</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Catalogue</code>.supprimerMorceau()</td>
+          <td><span class="tag tag-orange" style="font-size:10px">NoSuchElementException</span></td>
+          <td>aucun morceau avec cet id</td>
+          <td>Contrôleur → message d'erreur Vue</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Abonne</code>.seConnecter()</td>
+          <td><span class="tag tag-orange" style="font-size:10px">IllegalStateException</span></td>
+          <td>compte suspendu (statut = "SUSPENDU")</td>
+          <td>Contrôleur → accès refusé</td>
+        </tr>
+        <tr>
+          <td>Chargement .ser</td>
+          <td><span class="tag tag-red" style="font-size:10px">ClassNotFoundException</span></td>
+          <td>fichier corrompu ou classe modifiée</td>
+          <td>try/catch dans classe de persistance</td>
+        </tr>
+        <tr>
+          <td>Chargement .ser</td>
+          <td><span class="tag tag-red" style="font-size:10px">IOException</span></td>
+          <td>fichier absent (1er lancement)</td>
+          <td>catch → démarrage avec données vides</td>
+        </tr>
+        <tr>
+          <td><code class="cn">Playlist</code>.renommer()</td>
+          <td><span class="tag tag-orange" style="font-size:10px">IllegalArgumentException</span></td>
+          <td>nouveau nom vide ou null</td>
+          <td>Contrôleur → saisie redemandée</td>
+        </tr>
+        <tr>
+          <td>Création compte</td>
+          <td><span class="tag tag-orange" style="font-size:10px">IllegalArgumentException</span></td>
+          <td>email déjà utilisé ou format invalide</td>
+          <td>Contrôleur → message d'erreur Vue</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+ 
+  <div style="margin-top:14px" class="grid2">
+    <div class="card">
+      <div class="card-title">🔧 Exceptions personnalisées à créer</div>
+      <pre><span class="c">// model/exceptions/LimiteEcoutesException.java</span>
+<span class="k">public class</span> <span class="cn">LimiteEcoutesException</span>
+    <span class="k">extends</span> <span class="t">RuntimeException</span> {
+  <span class="k">public</span> <span class="m">LimiteEcoutesException</span>(<span class="t">String</span> msg) {
+    <span class="k">super</span>(msg);
+  }
+}</pre>
+      <div class="tip">Hériter de <b>RuntimeException</b> (unchecked) est plus simple pour le projet. Le jury apprécie que tu saches la différence checked / unchecked.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📐 Pattern try-catch type (dans le Contrôleur)</div>
+      <pre><span class="k">try</span> {
+  catalogue.<span class="m">ajouterMorceau</span>(nouveau);
+  vue.<span class="m">afficherSucces</span>(<span class="s">"Morceau ajouté"</span>);
+} <span class="k">catch</span> (<span class="t">IllegalArgumentException</span> e) {
+  vue.<span class="m">afficherErreur</span>(e.<span class="m">getMessage</span>());
+}</pre>
+      <div class="warn">Ne jamais afficher l'erreur dans le <b>Modèle</b>. Le modèle lève l'exception, le <b>Contrôleur</b> l'attrape, la <b>Vue</b> l'affiche.</div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 4 : FLUX MVC ── -->
+<section id="flux">
+  <div class="sec-title"><div class="icon ic-blue">🔄</div> Flux MVC — Exemple concret : "Ajouter un morceau à une playlist"</div>
+ 
+  <div class="card">
+    <pre><span class="c">// ① VUE — L'utilisateur clique "Ajouter" ou saisit le choix en console</span>
+<span class="t">VueConsole</span>: utilisateur saisit → nomPlaylist + titreMorceau
+           → appelle <span class="m">controleur.ajouterMorceauPlaylist</span>(nomPlaylist, titreMorceau)
+ 
+<span class="c">// ② CONTRÔLEUR — Interprète l'action, interroge le modèle</span>
+<span class="k">public void</span> <span class="m">ajouterMorceauPlaylist</span>(<span class="t">String</span> nomP, <span class="t">String</span> titreM) {
+  <span class="t">Playlist</span>  p = abonne.<span class="m">getPlaylistParNom</span>(nomP);     <span class="c">// Modèle</span>
+  <span class="t">Morceau</span>   m = catalogue.<span class="m">rechercherParTitre</span>(titreM); <span class="c">// Modèle</span>
+  <span class="k">if</span> (p == <span class="nb">null</span> || m == <span class="nb">null</span>) {
+    vue.<span class="m">afficherErreur</span>(<span class="s">"Introuvable"</span>); <span class="k">return</span>;         <span class="c">// Vue</span>
+  }
+  <span class="k">boolean</span> ok = p.<span class="m">ajouterMorceau</span>(m);                   <span class="c">// Modèle</span>
+  <span class="k">if</span> (ok) vue.<span class="m">afficherSucces</span>(<span class="s">"Morceau ajouté !"</span>);     <span class="c">// Vue</span>
+  <span class="k">else</span>    vue.<span class="m">afficherErreur</span>(<span class="s">"Déjà dans la playlist"</span>); <span class="c">// Vue</span>
+}
+ 
+<span class="c">// ③ MODÈLE — Logique pure, aucun affichage</span>
+<span class="c">// Playlist.ajouterMorceau() retourne false si doublon, true si ajout ok</span>
+ 
+<span class="c">// ④ VUE — Affiche le résultat reçu du contrôleur</span></pre>
+  </div>
+ 
+  <div class="tip" style="margin-top:12px">
+    <b>Ce que tu dois retenir pour la soutenance :</b> le Modèle ne sait pas ce qui s'affiche. Le Contrôleur est le seul à parler aux deux. La Vue ne touche jamais directement un objet du modèle sans passer par le contrôleur.
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 5 : PERSISTANCE ── -->
+<section id="persistance">
+  <div class="sec-title"><div class="icon ic-green">💾</div> Persistance — Sérialisation Java</div>
+ 
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🗂 Comment ça fonctionne</div>
+      <ul class="clean">
+        <li>Toutes les classes du modèle implémentent <code>Serializable</code></li>
+        <li>2 fichiers : <code>catalogue.ser</code> et <code>users.ser</code></li>
+        <li>Chargement au <b>démarrage</b> du programme</li>
+        <li>Sauvegarde à la <b>fermeture</b> (ShutdownHook)</li>
+      </ul>
+      <pre><span class="c">// Sauvegarde</span>
+<span class="t">ObjectOutputStream</span> oos = <span class="k">new</span> <span class="t">ObjectOutputStream</span>(
+  <span class="k">new</span> <span class="t">FileOutputStream</span>(<span class="s">"catalogue.ser"</span>));
+oos.<span class="m">writeObject</span>(catalogue);
+oos.<span class="m">close</span>();
+ 
+<span class="c">// Chargement</span>
+<span class="t">ObjectInputStream</span> ois = <span class="k">new</span> <span class="t">ObjectInputStream</span>(
+  <span class="k">new</span> <span class="t">FileInputStream</span>(<span class="s">"catalogue.ser"</span>));
+catalogue = (<span class="t">Catalogue</span>) ois.<span class="m">readObject</span>();
+ois.<span class="m">close</span>();</pre>
+    </div>
+    <div class="card">
+      <div class="card-title">🛡 Gestion des cas limites</div>
+      <pre><span class="k">try</span> {
+  <span class="c">// Charger le fichier .ser</span>
+  catalogue = <span class="m">charger</span>(<span class="s">"catalogue.ser"</span>);
+} <span class="k">catch</span> (<span class="t">FileNotFoundException</span> e) {
+  <span class="c">// 1er lancement : fichier inexistant</span>
+  catalogue = <span class="k">new</span> <span class="t">Catalogue</span>();
+} <span class="k">catch</span> (<span class="t">ClassNotFoundException</span> e) {
+  <span class="c">// Fichier corrompu ou classe modifiée</span>
+  catalogue = <span class="k">new</span> <span class="t">Catalogue</span>();
+  vue.<span class="m">afficherErreur</span>(<span class="s">"Données corrompues"</span>);
+} <span class="k">catch</span> (<span class="t">IOException</span> e) {
+  catalogue = <span class="k">new</span> <span class="t">Catalogue</span>();
+}</pre>
+      <div class="info"><code>serialVersionUID</code> à déclarer dans chaque classe Serializable pour éviter les erreurs si tu modifies la classe après une sauvegarde.</div>
+      <pre><span class="k">private static final long</span> <span class="n">serialVersionUID</span> = <span class="nb">1L</span>;</pre>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 6 : POO ── -->
+<section id="poo">
+  <div class="sec-title"><div class="icon ic-purple">🧬</div> Concepts POO — Ce que le jury peut te demander d'expliquer</div>
+ 
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">🔒 Encapsulation</div>
+      <ul class="clean">
+        <li>Tous les attributs sont <code>private</code> ou <code>protected</code></li>
+        <li>Accès via getters/setters publics</li>
+        <li>Le modèle contrôle sa propre intégrité</li>
+      </ul>
+      <div class="tip">Exemple à citer : <code>nbEcoutes</code> est private dans Morceau — on ne peut l'incrémenter que via <code>incrementerEcoutes()</code>, jamais directement.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🧬 Héritage</div>
+      <ul class="clean">
+        <li><code>Abonne extends Visiteur extends Utilisateur</code></li>
+        <li><code>super()</code> appelé dans le constructeur fils</li>
+        <li>Override de <code>ecouterMorceau()</code> dans Abonne</li>
+      </ul>
+      <div class="info">L'abonné hérite de toutes les capacités du visiteur et <b>étend</b> ses droits. C'est une relation "est-un" : un abonné <b>est</b> un visiteur.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🎭 Polymorphisme</div>
+      <ul class="clean">
+        <li>Une variable <code>Utilisateur u</code> peut pointer vers un <code>Abonne</code> ou un <code>Administrateur</code></li>
+        <li>L'appel <code>u.ecouterMorceau()</code> exécute la bonne version selon le type réel</li>
+        <li><code>instanceof</code> pour tester le type si nécessaire</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">🔷 Classe abstraite</div>
+      <ul class="clean">
+        <li><code>Utilisateur</code> est abstraite</li>
+        <li>Impossible de faire <code>new Utilisateur()</code></li>
+        <li>Force les sous-classes à implémenter <code>getInfos()</code>, <code>seConnecter()</code></li>
+      </ul>
+      <div class="info">On utilise une classe abstraite plutôt qu'une interface car <code>Utilisateur</code> a des <b>attributs communs</b> (id, nom, email).</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Collections utilisées</div>
+      <ul class="clean">
+        <li><code>ArrayList&lt;Morceau&gt;</code> — morceaux d'une playlist (ordre important)</li>
+        <li><code>ArrayList&lt;Abonne&gt;</code> — liste des abonnés</li>
+        <li><code>HashMap&lt;String, Integer&gt;</code> — statistiques du catalogue</li>
+      </ul>
+      <div class="tip"><code>ArrayList</code> plutôt que tableau car la taille est dynamique — on ajoute/supprime des morceaux sans connaître la taille à l'avance.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔗 Composition vs Agrégation</div>
+      <ul class="clean">
+        <li><b>Composition (◆)</b> : Album *-- Morceau → si Album supprimé, la relation disparaît mais les Morceau restent dans le Catalogue</li>
+        <li><b>Agrégation (◇)</b> : Groupe ◇-- Artiste → un Artiste existe indépendamment du Groupe</li>
+      </ul>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ── SECTION 7 : QUESTIONS JURY ── -->
+<section id="jury">
+  <div class="sec-title"><div class="icon ic-yellow">🎤</div> Questions types du jury — Réponses directes</div>
+ 
+  <div class="qa">
+    <div class="q">❓ Pourquoi Utilisateur est une classe abstraite et pas une interface ?</div>
+    <div class="a">Parce qu'elle contient des <b>attributs communs</b> à tous les utilisateurs (id, nom, email, motDePasse). Une interface ne peut pas avoir d'attributs d'instance. La classe abstraite me permet de factoriser ces attributs et d'imposer aux sous-classes d'implémenter certaines méthodes.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Pourquoi Abonne hérite de Visiteur et pas directement de Utilisateur ?</div>
+    <div class="a">Parce qu'un abonné <b>est</b> un visiteur amélioré. Il possède toutes les capacités du visiteur (consulter catalogue, écouter), et on les étend avec les playlists et l'écoute illimitée. Hériter directement de Utilisateur m'aurait obligé à réécrire toute la logique de navigation dans le catalogue.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Pourquoi le modèle ne contient aucun System.out ?</div>
+    <div class="a">C'est la règle fondamentale du MVC : le modèle est <b>indépendant de l'interface</b>. Si demain on change la Vue console en Vue Swing, on ne touche pas au modèle. Si le modèle avait des System.out, changer la vue serait impossible sans modifier le modèle.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Comment fonctionne la sérialisation ?</div>
+    <div class="a">Toutes mes classes du modèle implémentent <code>Serializable</code>. À la fermeture du programme, j'utilise <code>ObjectOutputStream</code> pour écrire l'objet Catalogue et la liste des abonnés dans des fichiers <code>.ser</code>. Au démarrage, <code>ObjectInputStream</code> relit ces fichiers. Si le fichier est absent (1er lancement) ou corrompu, je catch l'exception et démarre avec des données vides.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Comment est géré le cas où un visiteur dépasse la limite d'écoutes ?</div>
+    <div class="a">Dans <code>Visiteur.ecouterMorceau()</code>, je vérifie si <code>nbEcoutesSession >= MAX_ECOUTES</code>. Si oui, je lève une <code>LimiteEcoutesException</code> (qui hérite de RuntimeException). Le contrôleur attrape cette exception dans un try/catch et demande à la vue d'afficher un message d'erreur. Le modèle, lui, n'affiche rien.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Comment tu évites qu'un morceau soit ajouté deux fois dans une playlist ?</div>
+    <div class="a">Dans <code>Playlist.ajouterMorceau()</code>, je vérifie d'abord si la liste contient déjà ce morceau avec <code>morceaux.contains(m)</code>. Si oui, je retourne <code>false</code> sans ajouter. Le contrôleur teste le booléen retourné et affiche le message approprié dans la vue.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Qu'est-ce qui change entre la vue console et la vue graphique ?</div>
+    <div class="a">Uniquement le package <code>view/</code>. Le modèle et le contrôleur ne changent pas — c'est tout l'intérêt du MVC. La <code>VueConsole</code> utilise <code>Scanner</code> pour la saisie et <code>System.out</code> pour l'affichage. La <code>VueGraphique</code> (Swing) utilise des <code>JFrame</code>, <code>JTable</code>, <code>JButton</code> etc. Le contrôleur appelle les mêmes méthodes dans les deux cas.</div>
+  </div>
+ 
+  <div class="qa">
+    <div class="q">❓ Pourquoi utiliser ArrayList plutôt que des tableaux classiques ?</div>
+    <div class="a">Parce que le nombre de morceaux dans une playlist ou dans le catalogue est <b>dynamique</b> : on ne le connaît pas à l'avance. ArrayList gère la redimensionnement automatiquement. De plus, ArrayList offre des méthodes pratiques comme <code>contains()</code>, <code>remove()</code>, <code>size()</code> qui simplifient le code.</div>
+  </div>
+ 
+  <hr class="div">
+  <div class="warn">
+    <b>⚡ À avoir en tête pour montrer en live :</b> le jury va probablement te demander de montrer le cas T28 (doublon playlist), T20 (limite écoutes), T05 (compte suspendu) et T49 (fichier corrompu). Entraîne-toi à les déclencher rapidement.
+  </div>
+</section>
+ 
+</div><!-- /page -->
+</body>
+</html>
